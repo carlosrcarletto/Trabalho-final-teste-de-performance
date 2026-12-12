@@ -3,7 +3,7 @@
 Este repositório contém a **API de eCommerce** (código original em `src/`) e o **projeto de testes de carga com K6** em [`test/k6`](test/k6).
 
 - Dashboard HTML de uma execução: [`test/k6/reports/dashboard.html`](test/k6/reports/dashboard.html)
-- Evidências do bônus (endpoints fora do SLO): [`docs/bonus-evidencias.md`](docs/bonus-evidencias.md)
+- Bônus (endpoints fora do SLO): resumo na seção [Bônus: endpoints fora do SLO](#bônus-endpoints-fora-do-slo) e evidências completas em [`docs/bonus-evidencias.md`](docs/bonus-evidencias.md)
 
 ## Como executar
 
@@ -193,6 +193,42 @@ O teste é dividido em camadas (ver a estrutura acima):
 - `utils/`: geração de dados, helpers HTTP e métricas;
 - `data/`: a massa de dados;
 - `main.test.js`: apenas orquestra (importa options, `setup` e flows).
+
+## Bônus: endpoints fora do SLO
+
+**SLO esperado para todos os endpoints:** latência (duração) média ≤ **400 ms** e taxa de erros da aplicação ≤ **1%**.
+
+Os thresholds por endpoint (item 4) mostraram que **4 endpoints violam o SLO** quando a API está sob carga:
+
+| Endpoint | Problema | Valor medido | SLO |
+|---|---|---|---|
+| `GET /products` | Latência alta | **média 1,40 s** (p95 2,5 s) | ≤ 400 ms |
+| `GET /search/products` | Latência alta | **média 1,54 s** (mediana 2 s) | ≤ 400 ms |
+| `POST /orders` | Erros HTTP 503 | **88,90%** (1603 de 1803 requests) | ≤ 1% |
+| `GET /orders` | Erros HTTP 503 | **56,62%** (1021 de 1803 requests) | ≤ 1% |
+
+Trecho da saída do k6 que comprova as violações:
+
+```
+http_req_duration{name:GET /products}          ✗ 'avg<400' avg=1.4s
+http_req_duration{name:GET /search/products}   ✗ 'avg<400' avg=1.54s
+http_req_failed{name:POST /orders}             ✗ 'rate<0.01' rate=88.90%
+http_req_failed{name:GET /orders}              ✗ 'rate<0.01' rate=56.62%
+```
+
+**Por que esses erros são da aplicação, e não do teste:**
+- os outros 9 endpoints tiveram **0% de erro** e latência média abaixo de 30 ms na mesma execução;
+- `POST /cart/items`, executado logo antes de `POST /orders`, teve 0% de erro, ou seja, o carrinho nunca estava vazio;
+- cada usuário tem e-mail único e carrinho próprio, e o `setup()` repõe o estoque, o que elimina erros 400/409 provocados pelo teste;
+- todas as falhas são **HTTP 503** com a mensagem da própria API (`"Falha temporária ao processar a solicitação"`).
+
+**Causa raiz:** os quatro endpoints chamam `applyProfile()` em [`src/utils/performance.js`](src/utils/performance.js). Essa função aumenta a latência ou injeta erros 503 conforme o número de requisições por segundo recebidas pela API (latência gradual em `/products`, latência abrupta em `/search/products`, erros abruptos em `POST /orders` e erros graduais em `GET /orders`).
+
+**Reprodutibilidade:** uma segunda execução, feita a partir de um clone limpo do repositório, confirmou os mesmos 4 endpoints (1,39 s, 1,54 s, 90,01% e 56,18%).
+
+📄 **Evidências completas** (request de cada endpoint, trechos do código do teste, métricas e análise): [`docs/bonus-evidencias.md`](docs/bonus-evidencias.md)
+📊 **Dashboard da execução:** [`test/k6/reports/dashboard.html`](test/k6/reports/dashboard.html)
+🧾 **Saída completa do console do k6:** [`docs/evidencias/k6-resumo-execucao.txt`](docs/evidencias/k6-resumo-execucao.txt)
 
 ---
 
