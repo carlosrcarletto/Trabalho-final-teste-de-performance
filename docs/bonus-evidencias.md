@@ -186,9 +186,26 @@ level=error msg="thresholds on metrics '..., http_req_duration{name:GET /product
 
 ## 6. Prints
 
-Abra [`test/k6/reports/dashboard.html`](../test/k6/reports/dashboard.html) no navegador:
-- aba **Timings**: gráfico de `http_req_duration` subindo para cerca de 2 a 2,5 s durante o modelo aberto;
-- aba **Summary**: tabela com os valores por endpoint;
-- aba **Overview**: `http_req_failed` subindo junto com a taxa de requisições.
+### 6.1 Métricas por endpoint: os 4 endpoints fora do SLO
+Tabela gerada a partir do `test/k6/reports/summary.json` da execução, com os valores de cada threshold por endpoint (`http_req_duration{name:...}` e `http_req_failed{name:...}`). As linhas em vermelho são os endpoints que violam o SLO. Todos os outros ficam muito abaixo do limite.
 
-<!-- Adicione aqui os prints do dashboard, ex.: ![Timings](evidencias/dashboard-timings.png) -->
+![Métricas por endpoint](evidencias/01-metricas-por-endpoint.png)
+
+### 6.2 Dashboard: latência e erros sobem junto com a carga
+Recorte da seção **Timings** do [`dashboard.html`](../test/k6/reports/dashboard.html). O teste tem duas fases:
+- **12:40:15 – 12:42:05, modelo fechado** (10 VUs, cerca de 20 req/s): latência perto de 50 ms, mas a taxa de falhas já fica em cerca de 7%. São os erros 503 de `POST /orders`, que começam acima de 10 req/s.
+- **A partir de 12:42:15, modelo aberto** (até 20 iterações/s, cerca de 120 req/s): o **p95 sobe para 2 a 2,5 s** (`GET /products` e `GET /search/products`) e a **taxa de falhas chega a cerca de 28%** (`POST /orders` e `GET /orders`).
+
+Os gráficos **Request Rate** × **Request Duration** × **Request Failed Rate** mostram que a degradação acompanha o aumento de throughput.
+
+![Latência e erros](evidencias/03-dashboard-latencia-e-erros.png)
+
+### 6.3 Dashboard: visão geral da execução
+Seção **Overview**: taxa de requisições, p95 da duração, falhas e VUs ao longo do tempo.
+
+![Overview](evidencias/02-dashboard-overview.png)
+
+### 6.4 Dashboard: resumo das métricas, incluindo as customizadas
+Seção **Summary**: `http_req_failed` = 21,9%, `server_errors_5xx` = 2,6 mil respostas 503 e `checkout_success_rate` = 11,1% (só 11% dos pedidos concluídos).
+
+![Summary](evidencias/04-dashboard-summary.png)
