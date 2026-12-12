@@ -1,0 +1,17 @@
+[
+  { "category": "Electronics", "searchTerm": "notebook", "minPrice": 50, "maxPrice": 3000, "productId": 1, "quantity": 1 },
+  { "category": "Computers", "searchTerm": "monitor", "minPrice": 500, "maxPrice": 5000, "productId": 12, "quantity": 2 },
+  { "category": "Smartphones", "searchTerm": "smartphone", "minPrice": 100, "maxPrice": 4000, "productId": 23, "quantity": 1 },
+  { "category": "Gaming", "searchTerm": "keyboard", "minPrice": 49, "maxPrice": 2500, "productId": 34, "quantity": 1 },
+  { "category": "Books", "searchTerm": "javascript", "minPrice": 10, "maxPrice": 1000, "productId": 45, "quantity": 3 },
+  { "category": "Home", "searchTerm": "cadeira", "minPrice": 200, "maxPrice": 5600, "productId": 156, "quantity": 1 },
+  { "category": "Sports", "searchTerm": "shoes", "minPrice": 49, "maxPrice": 5000, "productId": 267, "quantity": 2 },
+  { "category": "Audio", "searchTerm": "headphone", "minPrice": 100, "maxPrice": 3500, "productId": 378, "quantity": 1 },
+  { "category": "Kitchen", "searchTerm": "camera", "minPrice": 49, "maxPrice": 5600, "productId": 489, "quantity": 1 },
+  { "category": "Fashion", "searchTerm": "tv", "minPrice": 300, "maxPrice": 5600, "productId": 1590, "quantity": 1 },
+  { "category": "Electronics", "searchTerm": "pro", "minPrice": 1000, "maxPrice": 5600, "productId": 2701, "quantity": 2 },
+  { "category": "Computers", "searchTerm": "wireless", "minPrice": 49, "maxPrice": 2000, "productId": 3812, "quantity": 1 },
+  { "category": "Smartphones", "searchTerm": "x", "minPrice": 49, "maxPrice": 5600, "productId": 4123, "quantity": 1 },
+  { "category": "Gaming", "searchTerm": "gaming", "minPrice": 800, "maxPrice": 4800, "productId": 4567, "quantity": 2 },
+  { "category": "Audio", "searchTerm": "digital", "minPrice": 49, "maxPrice": 5600, "productId": 4999, "quantity": 1 }
+]

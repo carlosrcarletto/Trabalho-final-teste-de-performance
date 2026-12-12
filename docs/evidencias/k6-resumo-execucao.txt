@@ -1,0 +1,201 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: test/k6/main.test.js
+ web dashboard:
+        output: -
+
+     scenarios: (100.00%) 2 scenarios, 300 max VUs, 4m20s max duration (incl. graceful stop):
+              * closed_model: Up to 10 looping VUs for 1m50s over 3 stages (gracefulRampDown: 10s, exec: closedModelFlow, gracefulStop: 30s)
+              * open_model: Up to 20.00 iterations/s for 1m50s over 3 stages (maxVUs: 50-300, exec: openModelFlow, startTime: 2m0s, gracefulStop: 30s)
+
+time="2026-12-12T12:40:15-03:00" level=info msg="Alvo: http://127.0.0.1:3333 | cenário: all | massa: 15 registros" source=console
+
+  █ THRESHOLDS 
+
+    catalog_browse_duration
+    ✗ 'avg<1200' avg=2.95s
+
+    checkout_duration
+    ✓ 'avg<1500' avg=54.81ms
+
+    checkout_success_rate
+    ✗ 'rate>0.99' rate=11.09%
+
+    checks
+    ✗ 'rate>0.95' rate=76.74%
+
+    http_req_duration
+    ✗ 'avg<400' avg=461.05ms
+    ✗ 'p(95)<1000' p(95)=2.5s
+
+      {name:GET /auth/me}
+      ✓ 'avg<400' avg=2.05ms
+
+      {name:GET /cart}
+      ✓ 'avg<400' avg=678.57µs
+
+      {name:GET /categories}
+      ✓ 'avg<400' avg=1.49ms
+
+      {name:GET /orders}
+      ✓ 'avg<400' avg=52.43ms
+
+      {name:GET /products}
+      ✗ 'avg<400' avg=1.4s
+
+      {name:GET /products/:id}
+      ✓ 'avg<400' avg=1.28ms
+
+      {name:GET /products/:id/stock}
+      ✓ 'avg<400' avg=651.88µs
+
+      {name:GET /search/products}
+      ✗ 'avg<400' avg=1.54s
+
+      {name:POST /auth/login}
+      ✓ 'avg<400' avg=26.33ms
+
+      {name:POST /auth/register}
+      ✓ 'avg<400' avg=26.58ms
+
+      {name:POST /cart/items}
+      ✓ 'avg<400' avg=2.04ms
+
+      {name:POST /orders}
+      ✓ 'avg<400' avg=52.32ms
+
+      {name:POST /products}
+      ✓ 'avg<400' avg=1.83ms
+
+    http_req_failed
+    ✗ 'rate<0.01' rate=21.85%
+
+      {name:GET /auth/me}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {name:GET /cart}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {name:GET /categories}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {name:GET /orders}
+      ✗ 'rate<0.01' rate=56.62%
+
+      {name:GET /products}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {name:GET /products/:id}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {name:GET /products/:id/stock}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {name:GET /search/products}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {name:POST /auth/login}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {name:POST /auth/register}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {name:POST /cart/items}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {name:POST /orders}
+      ✗ 'rate<0.01' rate=88.90%
+
+      {name:POST /products}
+      ✓ 'rate<0.01' rate=0.00%
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 18174  78.99966/s
+    checks_succeeded...: 76.74% 13947 out of 18174
+    checks_failed......: 23.25% 4227 out of 18174
+
+    ✓ login: status 200
+    ✓ login: retorna token
+    ✓ create category: status 201
+    ✓ update stock: status 200
+    ✓ register: status 201
+    ✓ register: retorna o e-mail cadastrado
+    ✓ me: status 200
+    ✓ categories: status 200
+    ✓ products: status 200
+    ✓ products: retorna lista paginada
+    ✓ search: status 200
+    ✓ product: status 200
+    ✓ product: id correto
+    ✓ stock: status 200
+    ✓ cart add: status 201
+    ✓ cart: status 200
+    ✓ cart: possui itens
+    ✗ order create: status 201
+      ↳  11% — ✓ 200 / ✗ 1603
+    ✗ order create: status PENDING
+      ↳  11% — ✓ 200 / ✗ 1603
+    ✗ orders: status 200
+      ↳  43% — ✓ 782 / ✗ 1021
+    ✓ create product: status 201
+    ✓ create product: nome único salvo
+
+    CUSTOM
+    catalog_browse_duration..............: avg=2.95s    min=105ms    med=2.81s    max=4.58s   p(90)=4.5s    p(95)=4.51s  
+    checkout_duration....................: avg=54.81ms  min=51ms     med=54ms     max=98ms    p(90)=57ms    p(95)=65.89ms
+    checkout_success_rate................: 11.09% 200 out of 1803
+    products_created.....................: 139    0.604212/s
+    server_errors_5xx....................: 2624   11.406136/s
+    users_registered.....................: 239    1.038897/s
+
+    HTTP
+    http_req_duration....................: avg=461.05ms min=114µs    med=51.38ms  max=2.52s   p(90)=2s      p(95)=2.5s   
+      { expected_response:true }.........: avg=575.37ms min=114µs    med=28.91ms  max=2.52s   p(90)=2s      p(95)=2.5s   
+      { name:GET /auth/me }..............: avg=2.05ms   min=291µs    med=703µs    max=29.11ms p(90)=1.5ms   p(95)=18.31ms
+      { name:GET /cart }.................: avg=678.57µs min=231µs    med=575µs    max=5.92ms  p(90)=918.8µs p(95)=1.08ms 
+      { name:GET /categories }...........: avg=1.49ms   min=411µs    med=737µs    max=24.53ms p(90)=1.23ms  p(95)=4.68ms 
+      { name:GET /orders }...............: avg=52.43ms  min=49.86ms  med=51.83ms  max=87.18ms p(90)=53.28ms p(95)=55.45ms
+      { name:GET /products }.............: avg=1.4s     min=50.31ms  med=802.68ms max=2.52s   p(90)=2.5s    p(95)=2.5s   
+      { name:GET /products/:id }.........: avg=1.28ms   min=138µs    med=705µs    max=53.2ms  p(90)=2.59ms  p(95)=3.51ms 
+      { name:GET /products/:id/stock }...: avg=651.88µs min=114µs    med=337µs    max=22.76ms p(90)=888.2µs p(95)=1.13ms 
+      { name:GET /search/products }......: avg=1.54s    min=51.11ms  med=2s       max=2.07s   p(90)=2s      p(95)=2s     
+      { name:POST /auth/login }..........: avg=26.33ms  min=13.1ms   med=24.62ms  max=63.93ms p(90)=32.1ms  p(95)=34.21ms
+      { name:POST /auth/register }.......: avg=26.58ms  min=19.35ms  med=25.38ms  max=68.12ms p(90)=31.15ms p(95)=33.55ms
+      { name:POST /cart/items }..........: avg=2.04ms   min=332µs    med=1.25ms   max=29.6ms  p(90)=2.61ms  p(95)=4.76ms 
+      { name:POST /orders }..............: avg=52.32ms  min=49.74ms  med=51.69ms  max=93.42ms p(90)=53.21ms p(95)=54.99ms
+      { name:POST /products }............: avg=1.83ms   min=743µs    med=1.17ms   max=23ms    p(90)=1.9ms   p(95)=5.01ms 
+    http_req_failed......................: 21.85% 2624 out of 12008
+      { name:GET /auth/me }..............: 0.00%  0 out of 139
+      { name:GET /cart }.................: 0.00%  0 out of 139
+      { name:GET /categories }...........: 0.00%  0 out of 139
+      { name:GET /orders }...............: 56.62% 1021 out of 1803
+      { name:GET /products }.............: 0.00%  0 out of 1803
+      { name:GET /products/:id }.........: 0.00%  0 out of 1803
+      { name:GET /products/:id/stock }...: 0.00%  0 out of 139
+      { name:GET /search/products }......: 0.00%  0 out of 1803
+      { name:POST /auth/login }..........: 0.00%  0 out of 240
+      { name:POST /auth/register }.......: 0.00%  0 out of 239
+      { name:POST /cart/items }..........: 0.00%  0 out of 1803
+      { name:POST /orders }..............: 88.90% 1603 out of 1803
+      { name:POST /products }............: 0.00%  0 out of 139
+    http_reqs............................: 12008  52.19698/s
+
+    EXECUTION
+    dropped_iterations...................: 50     0.217343/s
+    iteration_duration...................: avg=3.99s    min=712.14ms med=5.1s     max=8.26s   p(90)=5.13s   p(95)=6.04s  
+    iterations...........................: 1803   7.837371/s
+    vus..................................: 0      min=0             max=97 
+    vus_max..............................: 100    min=50            max=100
+
+    NETWORK
+    data_received........................: 11 MB  47 kB/s
+    data_sent............................: 2.7 MB 12 kB/s
+
+time="2026-12-12T12:44:06-03:00" level=error msg="thresholds on metrics 'catalog_browse_duration, checkout_success_rate, checks, http_req_duration, http_req_duration{name:GET /products}, http_req_duration{name:GET /search/products}, http_req_failed, http_req_failed{name:GET /orders}, http_req_failed{name:POST /orders}' have been crossed"
